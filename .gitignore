@@ -1,0 +1,34 @@
+# Dependency Directories
+node_modules/
+
+# Database Files (CRITICAL)
+# This prevents personal tasks from being pushed to public GitHub repositories
+data/*.json
+
+# Compiled Output
+# If ever run 'tsc' to build pure JS files, they will go here and should be ignored
+dist/
+build/
+out/
+
+# Environment Variables
+# For future API keys or secrets
+.env
+.env.local
+.env.*.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor & OS Files
+.vscode/
+.idea/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

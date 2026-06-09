@@ -19,7 +19,8 @@ ts-cli-task-manager/
 │   ├── add.ts              # Logic for creating tasks
 │   ├── complete.ts         # Logic for marking tasks as done
 │   ├── delete.ts           # Logic for deleting tasks
-│   └── index.ts            # Barrel file for clean exports
+│   ├── list.ts             # Logic for listing all tasks
+│   └── listfilter.ts       # Logic for filtering tasks by status
 ├── types.ts                # TypeScript interfaces (Task, Status)
 ├── db.ts                   # Data layer: handles fs read/write operations
 ├── main.ts                 # Application entry point and CLI router
@@ -66,7 +67,7 @@ tsx main.ts list
 ```
 
 ### 5. Filter Tasks by Status
-View a filtered list of tasks by passing a specific status flag (`pending`, `done`, or `deleted`).
+View a filtered list of tasks by passing a specific status flag (`pending`, `completed`, or `deleted`).
 ```bash
 tsx main.ts list --status=pending
 ```
@@ -76,3 +77,4 @@ tsx main.ts list --status=pending
 * **Singleton Data Pattern:** The `db.ts` file acts as a single source of truth, loading the JSON database into memory once and sharing it across all modular functions via Module Caching.
 * **Temporal Dead Zone Prevention:** File execution is strictly ordered to ensure database arrays are initialized into memory prior to the router firing.
 * **Type Narrowing & Guard Clauses:** Extensive use of early returns and type validation to prevent `undefined` or `NaN` inputs from crashing the Node execution thread.
+* **Explicit Imports:** The application bypasses barrel files in favor of explicit, direct imports to maintain strict visibility of dependencies within the `main.ts` router.
